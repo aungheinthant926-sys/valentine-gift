@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>This is 4U my Gurl 💐💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #FFD6E8; /* strawberry milk pink */
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    padding-top: 40px;
+  }
+
+  .container {
+    position: relative;
+    z-index: 10;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 400px;
+  }
+
+  h1 {
+    font-size: 24px;
+    color: #5A3E4B;
+    margin-bottom: 20px;
+  }
+
+  /* 🌸 Flower box */
+  .flower-box {
+    width: 100%;
+    height: 250px;
+    background: #FFF0F5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .flower-box img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 15px;
+  }
+
+  /* 💕 Decoration at bottom */
+  .decoration {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 22px;
+  }
+
+  /* 💌 Bottom clickable box */
+  .letter-box {
+    background: #FFC0CB; /* match soft romance color */
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+  }
+
+  .letter-box:hover {
+    background: #FFB3D9;
+  }
+
+  .letter-box p:first-child {
+    font-size: 18px;
+    color: #5A3E4B;
+    margin: 0;
+  }
+
+  .letter-box p:last-child {
+    font-size: 14px;
+    color: #5A3E4B;
+    margin: 5px 0 0 0;
+  }
+
+  /* 💖 Floating Hearts */
+  .heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>This is 4U my Gurl 💐💖</h1>
+
+  <div class="flower-box">
+    <img src=flower.jpg alt="Flower">
+  </div>
+
+  <div class="decoration">
+    💖 🌸 💖 🌸 💖
+  </div>
+
+  <div class="letter-box" onclick="nextPage()">
+    <p>ချစ်တယ် မမ, အာဘွား 💕</p>
+    <p>A Letter 4U My Bby Gurl 💌</p>
+  </div>
+</div>
+
+<script>
+  function nextPage() {
+    window.location.href = "page5.html"; // your next page
+  }
+
+  // 💕 Floating hearts again
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const hearts = ["💖","💗","💘","💞"];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    const size = Math.random() * 20 + 16;
+    heart.style.fontSize = size + "px";
+
+    const duration = Math.random() * 3 + 4;
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration * 1000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>

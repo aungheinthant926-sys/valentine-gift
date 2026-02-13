@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Important Question 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FFD6E8;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .container {
+    position: relative;
+    z-index: 10;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 400px;
+  }
+
+  h1 {
+    color: #5A3E4B;
+    font-size: 22px;
+    margin-bottom: 25px;
+  }
+
+  .answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  button {
+    padding: 12px;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #FF6FAF;
+    color: white;
+    transition: 0.25s ease;
+  }
+
+  button:hover {
+    background: #FF8FC7;
+  }
+
+  /* 💕 Floating Hearts */
+  .heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will you be my Valentine? 💌💖</h1>
+
+  <div class="answers">
+    <button onclick="nextPage()">A. Yes 💕</button>
+    <button onclick="nextPage()">B. A 😌</button>
+    <button onclick="nextPage()">C. B 😏</button>
+    <button onclick="nextPage()">D. C 😂</button>
+  </div>
+</div>
+
+<script>
+  function nextPage() {
+    window.location.href = "page4.html";
+  }
+
+  // 💕 Floating hearts again
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const hearts = ["💖","💗","💘","💞"];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    const size = Math.random() * 20 + 16;
+    heart.style.fontSize = size + "px";
+
+    const duration = Math.random() * 3 + 4;
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration * 1000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>

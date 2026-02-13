@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hehe 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FFD6E8;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .container {
+    position: relative;
+    z-index: 10;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 380px;
+  }
+
+  h1 {
+    color: #5A3E4B;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #FF6FAF;
+    color: white;
+    transition: 0.25s ease;
+  }
+
+  button:hover {
+    background: #FF8FC7;
+  }
+
+  /* 💕 Floating Hearts */
+  .heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>
+    YAYYY 💖<br><br>
+    I knew you'd say YES 🥺✨<br><br>
+    Are u ready to enjoy it<br>
+    my bby gurl? 💕
+  </h1>
+
+  <button id="nextBtn">Yes 😘</button>
+</div>
+
+<script>
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    window.location.href = "page3.html";
+  });
+
+  // 💕 Floating hearts again
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const hearts = ["💖","💗","💘","💞"];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    const size = Math.random() * 20 + 16;
+    heart.style.fontSize = size + "px";
+
+    const duration = Math.random() * 3 + 4;
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration * 1000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
